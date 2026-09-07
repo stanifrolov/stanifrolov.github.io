@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications · Stanislav Frolov</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="topnav"><div class="topnav-inner" id="topnav-inner"></div></header>
+
+<div class="page">
+  <header class="pagehead">
+    <h1>Publications</h1>
+    <p>Full list, newest first. <span style="color:#d99000">&#9733;</span> marks selected work &middot; see also <a id="scholar-link" href="#">Google Scholar</a>.</p>
+  </header>
+
+  <section aria-label="All publications" style="margin-top:8px">
+    <div id="all-pubs"></div>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script src="data.js"></script>
+<script src="render.js"></script>
+<script>
+renderTopnav("pubs");
+document.getElementById("scholar-link").href = scholarUrl();
+renderAllPubs("all-pubs");
+renderFooter("footer");
+</script>
+</body>
+</html>

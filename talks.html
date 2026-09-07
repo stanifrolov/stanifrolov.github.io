@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talks & Press · Stanislav Frolov</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="topnav"><div class="topnav-inner" id="topnav-inner"></div></header>
+
+<div class="page">
+  <header class="pagehead">
+    <h1>Talks &amp; Press</h1>
+    <p>Invited talks, media appearances, and press coverage.</p>
+  </header>
+
+  <section aria-labelledby="talks-h">
+    <h2 id="talks-h">Invited Talks</h2>
+    <div id="talks"></div>
+  </section>
+
+  <section aria-labelledby="press-h">
+    <h2 id="press-h">Press &amp; Media</h2>
+    <div id="press"></div>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script src="data.js"></script>
+<script src="render.js"></script>
+<script>
+renderTopnav("talks");
+renderTalks("talks");
+renderPress("press");
+renderFooter("footer");
+</script>
+</body>
+</html>

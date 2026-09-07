@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV · Stanislav Frolov</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="topnav"><div class="topnav-inner" id="topnav-inner"></div></header>
+
+<div class="page">
+  <header class="pagehead">
+    <h1 id="cv-name"></h1>
+    <p class="tagline" id="cv-tagline"></p>
+    <nav class="linkrow" id="cv-links" aria-label="Profile links"></nav>
+    <p id="summary" style="margin-top:18px"></p>
+  </header>
+
+  <section aria-labelledby="int-h">
+    <h2 id="int-h">Research Interests</h2>
+    <div class="chips" id="interests"></div>
+  </section>
+
+  <section aria-labelledby="emp-h">
+    <h2 id="emp-h">Employment</h2>
+    <div id="employment"></div>
+  </section>
+
+  <section aria-labelledby="edu-h">
+    <h2 id="edu-h">Education</h2>
+    <div id="education"></div>
+  </section>
+
+  <section aria-labelledby="selpub-h">
+    <h2 id="selpub-h">Selected Publications</h2>
+    <p class="sectionnote">See the <a href="publications.html">full list of publications</a>, also on <a id="cv-scholar" href="#">Google Scholar</a>.</p>
+    <div id="cv-pubs"></div>
+  </section>
+
+  <section aria-labelledby="hon-h">
+    <h2 id="hon-h">Honors &amp; Scholarships</h2>
+    <div id="honors"></div>
+  </section>
+
+  <section aria-labelledby="lang-h">
+    <h2 id="lang-h">Languages</h2>
+    <div class="langgrid" id="languages"></div>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script src="data.js"></script>
+<script src="render.js"></script>
+<script>
+renderTopnav("cv");
+document.getElementById("cv-name").textContent = SITE.name;
+document.getElementById("cv-tagline").innerHTML =
+  SITE.role + ' at <a href="' + SITE.affiliation.url + '">' + SITE.affiliation.short + "</a> &middot; " + SITE.location;
+renderProfileLinks("cv-links");
+document.getElementById("summary").innerHTML = SITE.summary;
+document.getElementById("interests").innerHTML =
+  SITE.interests.map(function (t) { return '<span class="chip">' + t + "</span>"; }).join("");
+
+document.getElementById("employment").innerHTML = SITE.employment.map(function (e) {
+  var org = '<a href="' + e.orgUrl + '">' + e.org + "</a>";
+  return growRow(e.dates,
+    '<div class="role">' + e.role + "</div>" +
+    '<div class="sub">' + org + " &middot; " + e.place + "</div>");
+}).join("");
+
+document.getElementById("education").innerHTML = SITE.education.map(function (e) {
+  return growRow(e.dates,
+    '<div class="role">' + e.degree + "</div>" +
+    '<div class="sub">' + e.school + "</div>" +
+    (e.thesis ? '<div class="sub">' + e.thesis + "</div>" : "") +
+    (e.advisor ? '<div class="sub">' + e.advisor + "</div>" : ""));
+}).join("");
+
+document.getElementById("cv-scholar").href = scholarUrl();
+renderCvPubs("cv-pubs");
+
+document.getElementById("honors").innerHTML = SITE.honors.map(function (h) {
+  return growRow(h.when, h.html);
+}).join("");
+
+document.getElementById("languages").innerHTML = SITE.languages.map(function (l) {
+  return "<div>" + l.lang + ' <span class="lv">&middot; ' + l.level + "</span></div>";
+}).join("");
+
+renderFooter("footer");
+</script>
+</body>
+</html>

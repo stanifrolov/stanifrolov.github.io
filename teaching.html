@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching · Stanislav Frolov</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="topnav"><div class="topnav-inner" id="topnav-inner"></div></header>
+
+<div class="page">
+  <header class="pagehead">
+    <h1>Teaching</h1>
+    <p>Courses, student supervision, and academic service.</p>
+  </header>
+
+  <section aria-labelledby="teach-h">
+    <h2 id="teach-h">Courses</h2>
+    <div id="teaching"></div>
+  </section>
+
+  <section aria-labelledby="sup-h">
+    <h2 id="sup-h">Supervision</h2>
+    <div id="supervision"></div>
+  </section>
+
+  <section aria-labelledby="serv-h">
+    <h2 id="serv-h">Academic Service</h2>
+    <div id="service"></div>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script src="data.js"></script>
+<script src="render.js"></script>
+<script>
+renderTopnav("teaching");
+renderTeaching("teaching");
+renderSupervision("supervision");
+renderService("service");
+renderFooter("footer");
+</script>
+</body>
+</html>
