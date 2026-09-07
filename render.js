@@ -186,7 +186,8 @@ function renderPress(id) {
 // ---- teaching, supervision, service (one-liners) ----
 function renderTeaching(id) {
   document.getElementById(id).innerHTML = SITE.teaching.map(function (t) {
-    return growRow(t.when, t.html);
+    return growRow(t.when, "<div>" + t.what + "</div>" +
+                           '<div class="sub">' + t.org + "</div>");
   }).join("");
 }
 function renderSupervision(id) {

@@ -6,7 +6,7 @@
 // NOTE: news months are sourced from primary references (TMLR OpenReview /
 // JMLR listings; official conference author-notification dates); see the
 // trailing comment on each item. The one exception is the SuRE workshop item,
-// which has no verified announcement month (left blank; please set it).
+// whose month was supplied by the author rather than a primary reference.
 // Papers not online yet are intentionally omitted.
 // ============================================================
 
@@ -43,7 +43,7 @@ const SITE = {
     {
       year: "2026",
       items: [
-        { date: "", html: `Helped organizing the <a href="https://sure-wshop.github.io/">1st SuRE Workshop</a> at <b>IJCAI 2026</b>.` }, // no verified announcement month; please set
+        { date: "Aug", html: `Helped organizing the <a href="https://sure-wshop.github.io/">1st SuRE Workshop</a> at <b>IJCAI 2026</b>.` }, // month supplied by the author
         { date: "Jun", html: `Talked about synthetic images against bias on the <a href="https://kiupdate.podigee.io/631-23-06-2026">Heise AI-Update podcast</a>.` }, // podcast dated 23 Jun 2026
         { date: "May", html: `<a href="https://arxiv.org/abs/2605.22098">TextTeacher</a> accepted at <b>TMLR</b>.` }, // TMLR papers index: May 2026 (OpenReview Xwb0aEUwKh)
         { date: "May", html: `<a href="https://arxiv.org/abs/2606.04820">OA-CutMix</a> and <a href="https://arxiv.org/abs/2411.12073">Just Leaf It</a> accepted at <b>ICANN 2026</b>.` }, // ICANN 2026 notification 29 May 2026
@@ -128,11 +128,11 @@ const SITE = {
           authors: "K. Adamkiewicz, B. Moser, S. Frolov, T. Nauen, F. Raue, A. Dengel",
           venue: "CVPR", year: "2026", note: "Highlight", url: "https://arxiv.org/abs/2602.19946",
           extra: [{ label: "project page", url: "https://bill2462.github.io/When-Pretty-Isn-t-Useful-page/" }, { label: "code", url: "https://github.com/Bill2462/When-Pretty-Isn-t-Useful-codebase" }],
-          selected: 1, star: true },
+          selected: 1, star: true, thumb: "images/whenpretty.png" },
         { title: "Unifying VXAI: A Systematic Review and Framework for the Evaluation of Explainable AI",
           authors: "D. Dembinsky, A. Lucieri, S. Frolov, H. Najjar, K. Watanabe, A. Dengel",
           venue: "TMLR", year: "2026", url: "https://arxiv.org/abs/2506.15408",
-          selected: 2 },
+          selected: 2, thumb: "images/vxai.png" },
         { title: "PRISM: Diversifying Dataset Distillation by Decoupling Architectural Priors",
           authors: "B. Moser, S. Sarode, F. Raue, S. Frolov, K. Adamkiewicz, A. Shanbhag, J. Folz, T. Nauen, A. Dengel",
           venue: "TMLR", year: "2026", url: "https://arxiv.org/abs/2511.09905" },
@@ -329,13 +329,14 @@ const SITE = {
   ],
 
   // ---------------- Teaching, Supervision, Service ----------------
+  // what = role + course; org = institution, rendered on its own line below.
   teaching: [
-    { when: "SS 2026", html: `Co-Instructor, Image Generation &amp; Enhancement, RPTU Kaiserslautern-Landau.` },
-    { when: "WS 2025/26", html: `Co-Instructor, Image Synthesis, Diffusion Models and Text-to-Image, RPTU Kaiserslautern-Landau.` },
-    { when: "SS 2025", html: `Co-Instructor, Image Generation &amp; Enhancement, RPTU Kaiserslautern-Landau.` },
-    { when: "WS 2024/25", html: `Co-Instructor, Image Synthesis, Diffusion Models and Text-to-Image, RPTU Kaiserslautern-Landau.` },
-    { when: "WS 2018/19", html: `Co-Instructor, AI &amp; Computer Vision Lab, Hochschule Karlsruhe.` },
-    { when: "WS 2014/15", html: `Teaching Assistant, Programming Lab, Karlsruhe Institute of Technology.` },
+    { when: "SS 2026",    what: `Co-Instructor, Image Generation &amp; Enhancement`, org: `RPTU Kaiserslautern-Landau` },
+    { when: "WS 2025/26", what: `Co-Instructor, Image Synthesis, Diffusion Models and Text-to-Image`, org: `RPTU Kaiserslautern-Landau` },
+    { when: "SS 2025",    what: `Co-Instructor, Image Generation &amp; Enhancement`, org: `RPTU Kaiserslautern-Landau` },
+    { when: "WS 2024/25", what: `Co-Instructor, Image Synthesis, Diffusion Models and Text-to-Image`, org: `RPTU Kaiserslautern-Landau` },
+    { when: "WS 2018/19", what: `Co-Instructor, AI &amp; Computer Vision Lab`, org: `Hochschule Karlsruhe` },
+    { when: "WS 2014/15", what: `Teaching Assistant, Programming Lab`, org: `Karlsruhe Institute of Technology` },
   ],
 
   supervision: {
