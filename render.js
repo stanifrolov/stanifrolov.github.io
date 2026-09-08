@@ -8,12 +8,22 @@ var ICONS = {
   twitter: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.3 22h-6.3l-4.9-6.4L6.5 22H3.4l7.3-8.3L1.6 2H8l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.8H5.3L17.8 20z"/></svg>'
 };
 
+// Nav icons stand in for the labels on phone widths, where five labelled links
+// wrap to a second row. viewBox 24x24, fill: currentColor like ICONS above.
+var NAV_ICONS = {
+  home:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 11h2v10h6v-6h2v6h6V11h2L12 3z"/></svg>',
+  pubs:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 3h13a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 4h9v1.6H7V7zm0 4h9v1.6H7v-1.6zm0 4h6v1.6H7V15z"/></svg>',
+  cv:    '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm5.5 3.4a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6zM4.6 16.4c0-1.9 1.75-3.1 3.9-3.1s3.9 1.2 3.9 3.1v.6H4.6v-.6zM15 8.2h4.4v1.6H15V8.2zm0 3.8h4.4v1.6H15V12zm0 3.8h3v1.6h-3v-1.6z"/></svg>',
+  talks: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.2a3.2 3.2 0 0 0 3.2-3.2V5.2a3.2 3.2 0 0 0-6.4 0V11a3.2 3.2 0 0 0 3.2 3.2z"/><path d="M17.6 11a5.6 5.6 0 0 1-4.7 5.53V19h2.6v1.8H8.5V19h2.6v-2.47A5.6 5.6 0 0 1 6.4 11h1.8a3.8 3.8 0 0 0 7.6 0h1.8z"/></svg>',
+  teach: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8.5l10 5.5 8-4.4V16h1.6V8.5L12 3z"/><path d="M5.6 12.2v4.1c0 1.85 2.9 3.35 6.4 3.35s6.4-1.5 6.4-3.35v-4.1L12 15.6l-6.4-3.4z"/></svg>'
+};
+
 var NAV = [
-  { id: "home",     label: "Home",         href: "index.html" },
-  { id: "pubs",     label: "Publications", href: "publications.html" },
-  { id: "cv",       label: "CV",           href: "cv.html" },
-  { id: "talks",    label: "Talks & Press", href: "talks.html" },
-  { id: "teaching", label: "Teaching",     href: "teaching.html" },
+  { id: "home",     label: "Home",          href: "index.html",        icon: "home" },
+  { id: "pubs",     label: "Publications",  href: "publications.html", icon: "pubs" },
+  { id: "cv",       label: "CV",            href: "cv.html",           icon: "cv" },
+  { id: "talks",    label: "Talks & Press", href: "talks.html",        icon: "talks" },
+  { id: "teaching", label: "Teaching",      href: "teaching.html",     icon: "teach" },
 ];
 
 function scholarUrl() {
@@ -24,7 +34,10 @@ function renderTopnav(active) {
   var el = document.getElementById("topnav-inner");
   if (!el) return;
   var links = NAV.map(function (x) {
-    return '<a class="' + (x.id === active ? "active" : "") + '" href="' + x.href + '">' + x.label + "</a>";
+    return '<a class="' + (x.id === active ? "active" : "") + '" href="' + x.href +
+      '" title="' + x.label + '" aria-label="' + x.label + '"' +
+      (x.id === active ? ' aria-current="page"' : "") + ">" +
+      (NAV_ICONS[x.icon] || "") + "<span>" + x.label + "</span></a>";
   }).join("");
   el.innerHTML = '<nav class="navlinks" aria-label="Site">' + links + "</nav>";
 }
@@ -33,7 +46,8 @@ function renderProfileLinks(id) {
   var el = document.getElementById(id);
   if (!el) return;
   el.innerHTML = SITE.links.map(function (l) {
-    return '<a href="' + l.url + '">' + (ICONS[l.key] || "") + "<span>" + l.label + "</span></a>";
+    return '<a href="' + l.url + '" title="' + l.label + '" aria-label="' + l.label + '">' +
+      (ICONS[l.key] || "") + "<span>" + l.label + "</span></a>";
   }).join("");
 }
 
@@ -41,7 +55,8 @@ function renderFooter(id) {
   var el = document.getElementById(id);
   if (!el) return;
   el.innerHTML = SITE.name + " &middot; " + SITE.location +
-    ' &middot; <a href="' + scholarUrl() + '">Google Scholar</a>';
+    ' &middot; <a class="footlink" href="' + scholarUrl() + '">' +
+    ICONS.scholar + "<span>Google Scholar</span></a>";
 }
 
 // ---- shared list helpers ----

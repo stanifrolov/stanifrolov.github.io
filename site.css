@@ -37,9 +37,12 @@ a:hover { text-decoration: underline; }
 .navname:hover { color: var(--link); text-decoration: none; }
 .navlinks { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .navlinks a {
+  display: inline-flex; align-items: center;
   color: var(--gray); font-size: 14.5px; padding: 2px 0;
   border-bottom: 2px solid transparent;
 }
+/* the icon replaces the label only on phone widths (see the 540px block) */
+.navlinks svg { display: none; width: 20px; height: 20px; fill: currentColor; }
 .navlinks a:hover { color: var(--link); text-decoration: none; }
 .navlinks a.active { color: var(--ink); border-bottom-color: var(--link); }
 
@@ -110,7 +113,7 @@ h2 {
   width: 180px; aspect-ratio: 16 / 10; border-radius: 8px;
   border: 1px solid #e6e6e6; box-shadow: 0 1px 4px rgba(0,0,0,0.07); display: block;
 }
-.thumb img { object-fit: cover; background: #fafafa; cursor: zoom-in; }
+.thumb img { object-fit: contain; padding: 3px; background: #fff; cursor: zoom-in; }
 .thumb .ph {
   display: flex; align-items: center; justify-content: center;
   color: #fff; font-weight: 700; letter-spacing: 0.06em; text-align: center; padding: 6px;
@@ -170,22 +173,60 @@ footer {
   text-align: center; color: var(--faint); font-size: 13px;
 }
 footer a { color: var(--gray); }
+.footlink { display: inline-flex; align-items: center; gap: 5px; vertical-align: -2.5px; }
+.footlink svg { width: 14px; height: 14px; fill: currentColor; flex: 0 0 auto; }
 
 /* ---------- responsive ---------- */
+/* Below this width the five labelled profile links no longer fit beside the
+   portrait, so the hero stacks with the photo on top and the links collapse to
+   icon-only touch targets (labels stay in aria-label/title). */
+@media (max-width: 800px) {
+  .hero { flex-direction: column; align-items: center; gap: 24px; }
+  .hero-photo { order: -1; padding-top: 0; }
+  .hero-text h1 { text-align: center; }
+  .hero .tagline { text-align: center; }
+  .hero .linkrow { justify-content: center; }
+
+  .linkrow { gap: 10px; }
+  .linkrow a {
+    gap: 0; width: 38px; height: 38px; justify-content: center;
+    border: 1px solid var(--rule); border-radius: 50%; color: #4a4a4a;
+  }
+  .linkrow a:hover { color: var(--link); border-color: #cfe0f5; background: var(--hover); }
+  .linkrow a span { display: none; }
+  .linkrow svg { width: 18px; height: 18px; }
+}
+
 @media (max-width: 700px) {
   .page { padding: 0 18px 40px; }
   .topnav-inner { padding: 10px 18px; }
-  .hero { flex-direction: column; align-items: center; gap: 24px; padding-top: 32px; }
-  .hero-photo { order: -1; padding-top: 0; }
+  .hero { padding-top: 32px; }
   .hero-photo img { width: 150px; height: 150px; }
-  .hero-text h1 { text-align: center; font-size: 29px; }
+  .hero-text h1 { font-size: 29px; }
   .tagline { text-align: center; }
   .linkrow { justify-content: center; }
   .pagehead { padding-top: 32px; }
   .pubrow { flex-direction: column; gap: 12px; padding: 12px; margin: 2px -12px; }
   .thumb { flex: none; width: 100%; }
   .thumb img, .thumb .ph { width: 100%; max-width: 320px; }
+  /* Stack the date over the entry. The id-scoped `flex: 0 0 150px` gutter rules
+     above out-specify a plain `.gwhen` reset, and in a column flex container a
+     150px basis is a 150px *height* — hence the same ids here, so CV rows don't
+     grow a tall blank band under every date. */
   .grow { flex-direction: column; gap: 2px; }
-  .gwhen { flex: none; }
-  .news .gwhen { padding-top: 0; }
+  .gwhen,
+  #employment .gwhen, #education .gwhen, #honors .gwhen { flex: 0 0 auto; padding-top: 0; }
+  /* one interest per line rather than an uneven 2 + 1 wrap */
+  .chips { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+
+/* Five labelled nav links wrap to a second row somewhere around 405px, so on
+   phones the nav shows icons only, spread across the full bar. */
+@media (max-width: 540px) {
+  .topnav-inner { align-items: center; padding: 4px 14px; }
+  .navlinks { width: 100%; justify-content: space-between; flex-wrap: nowrap; gap: 0; }
+  .navlinks a { padding: 7px 10px; }
+  .navlinks a span { display: none; }
+  .navlinks svg { display: block; }
+  .navlinks a.active { color: var(--link); }
 }
