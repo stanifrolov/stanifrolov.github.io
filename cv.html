@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CV · Stanislav Frolov</title>
+<title>Curriculum Vitae · Stanislav Frolov</title>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header class="topnav"><div class="topnav-inner" id="topnav-inner"></div></header>
 
 <div class="page">
-  <header class="pagehead">
-    <h1 id="cv-name"></h1>
-    <p class="tagline" id="cv-tagline"></p>
+  <header class="pagehead cv-pagehead">
+    <h1>Curriculum Vitae</h1>
+    <p class="tagline"><span id="cv-name"></span> &middot; <span id="cv-tagline"></span></p>
+    <p class="cv-email"><a id="cv-email"></a></p>
     <nav class="linkrow" id="cv-links" aria-label="Profile links"></nav>
     <p id="summary" style="margin-top:18px"></p>
   </header>
@@ -58,6 +59,8 @@ renderTopnav("cv");
 document.getElementById("cv-name").textContent = SITE.name;
 document.getElementById("cv-tagline").innerHTML =
   SITE.role + ' at <a href="' + SITE.affiliation.url + '">' + SITE.affiliation.short + "</a> &middot; " + SITE.location;
+document.getElementById("cv-email").textContent = SITE.email;
+document.getElementById("cv-email").href = "mailto:" + SITE.email;
 renderProfileLinks("cv-links");
 document.getElementById("summary").innerHTML = SITE.summary;
 document.getElementById("interests").innerHTML =

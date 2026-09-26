@@ -65,12 +65,14 @@ a:hover { text-decoration: underline; }
 .linkrow svg { width: 16px; height: 16px; fill: currentColor; flex: 0 0 auto; }
 
 /* ---------- subpage header ---------- */
-/* Every page title (hero name, CV name, and the Publications/Talks/Teaching
+/* Every page title (hero name, Curriculum Vitae, and the Publications/Talks/Teaching
    headings) shares one treatment: 34px/700, same top offset and left edge, with
    a matching gray subtitle. This keeps the header aligned when navigating. */
 .pagehead { padding-top: 44px; }
 .pagehead h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 4px; }
 .pagehead p { color: var(--gray); margin: 0; font-size: 16.5px; }
+.cv-pagehead .cv-email { margin-top: 8px; }
+.cv-email a { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 
 /* ---------- sections ---------- */
 h2 {
@@ -186,6 +188,8 @@ footer a { color: var(--gray); }
   .hero-text h1 { text-align: center; }
   .hero .tagline { text-align: center; }
   .hero .linkrow { justify-content: center; }
+  .cv-pagehead h1, .cv-pagehead .tagline, .cv-pagehead .cv-email { text-align: center; }
+  .cv-pagehead .linkrow { justify-content: center; }
 
   .linkrow { gap: 10px; }
   .linkrow a {
