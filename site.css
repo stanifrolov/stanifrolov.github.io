@@ -6,6 +6,7 @@
   --rule: #ececec;
   --hover: #f6f6f7;
   --note: #b3400a;
+  --page-width: 876px; /* 820px reading column plus 28px side gutters */
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -19,7 +20,7 @@ body {
 }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.page { max-width: 900px; margin: 0 auto; padding: 0 28px 48px; }
+.page { max-width: var(--page-width); margin: 0 auto; padding: 0 28px 48px; }
 
 /* ---------- top nav ---------- */
 .topnav {
@@ -30,7 +31,7 @@ a:hover { text-decoration: underline; }
   border-bottom: 1px solid var(--rule);
 }
 .topnav-inner {
-  max-width: 900px; margin: 0 auto; padding: 12px 28px;
+  max-width: var(--page-width); margin: 0 auto; padding: 12px 28px;
   display: flex; align-items: baseline; justify-content: flex-end; gap: 16px; flex-wrap: wrap;
 }
 .navname { font-weight: 700; font-size: 16.5px; color: var(--ink); letter-spacing: -0.01em; }
@@ -47,16 +48,21 @@ a:hover { text-decoration: underline; }
 .navlinks a.active { color: var(--ink); border-bottom-color: var(--link); }
 
 /* ---------- home hero ---------- */
-.hero { display: flex; gap: 48px; align-items: flex-start; padding-top: 44px; }
-.hero-text { flex: 1 1 60%; min-width: 0; }
-.hero-text h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 4px; }
+.hero { padding-top: 44px; }
+.hero-text { min-width: 0; }
+.hero-intro { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+.hero-text h1 { flex: 0 0 auto; font-size: 34px; font-weight: 700; letter-spacing: -0.015em; margin: 0; }
 .tagline { color: var(--gray); margin: 0 0 18px; font-size: 16.5px; }
 .tagline a { color: var(--gray); text-decoration: underline; text-decoration-color: #cfcfcf; }
 .tagline a:hover { color: var(--link); }
-.bio p { margin: 0 0 13px; }
-.hero-photo { flex: 0 0 auto; padding-top: 6px; }
+.bio p { margin: 0 0 13px; text-align: justify; hyphens: auto; }
+.hero-photo {
+  flex: 0 0 auto; margin: 0; padding: 0; border: 0; border-radius: 50%;
+  background: none; cursor: zoom-in;
+}
+.hero-photo:focus-visible { outline: 3px solid #b8d5f5; outline-offset: 3px; }
 .hero-photo img {
-  width: 200px; height: 200px; border-radius: 50%;
+  width: 72px; height: 72px; border-radius: 50%;
   object-fit: cover; object-position: center top; display: block;
 }
 .linkrow { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 20px; }
@@ -179,14 +185,10 @@ footer a { color: var(--gray); }
 .footlink svg { width: 14px; height: 14px; fill: currentColor; flex: 0 0 auto; }
 
 /* ---------- responsive ---------- */
-/* Below this width the five labelled profile links no longer fit beside the
-   portrait, so the hero stacks with the photo on top and the links collapse to
-   icon-only touch targets (labels stay in aria-label/title). */
+/* Below this width the labelled profile links collapse to icon-only touch
+   targets while the portrait stays to the left of the name. */
 @media (max-width: 800px) {
-  .hero { flex-direction: column; align-items: center; gap: 24px; }
-  .hero-photo { order: -1; padding-top: 0; }
-  .hero-text h1 { text-align: center; }
-  .hero .tagline { text-align: center; }
+  .hero-intro { justify-content: center; gap: 12px; }
   .hero .linkrow { justify-content: center; }
   .cv-pagehead h1, .cv-pagehead .tagline, .cv-pagehead .cv-email { text-align: center; }
   .cv-pagehead .linkrow { justify-content: center; }
@@ -205,7 +207,6 @@ footer a { color: var(--gray); }
   .page { padding: 0 18px 40px; }
   .topnav-inner { padding: 10px 18px; }
   .hero { padding-top: 32px; }
-  .hero-photo img { width: 150px; height: 150px; }
   .hero-text h1 { font-size: 29px; }
   .tagline { text-align: center; }
   .linkrow { justify-content: center; }

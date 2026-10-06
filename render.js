@@ -147,7 +147,7 @@ function renderCvPubs(id) {
   }).join("");
 }
 
-// ---- lightbox: click a publication thumbnail to see it full size ----
+// ---- lightbox: click a publication thumbnail or portrait to see it full size ----
 var lightboxReady = false;
 function initLightbox() {
   if (lightboxReady) return;
@@ -161,7 +161,8 @@ function initLightbox() {
 
   function close() { box.classList.remove("open"); big.removeAttribute("src"); }
   document.addEventListener("click", function (e) {
-    var hit = e.target.closest && e.target.closest(".thumb img");
+    var trigger = e.target.closest && e.target.closest(".thumb img, .hero-photo");
+    var hit = trigger && (trigger.tagName === "IMG" ? trigger : trigger.querySelector("img"));
     if (hit) { big.src = hit.src; big.alt = hit.alt; box.classList.add("open"); return; }
     if (box.classList.contains("open") && e.target.closest(".lightbox")) close();
   });

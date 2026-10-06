@@ -27,9 +27,7 @@ const SITE = {
   ],
 
   bio: [
-    `I am a Senior Researcher at <a href="https://www.dfki.de/en/web/">DFKI</a> in Kaiserslautern, working on generative visual intelligence. My research centers on multimodal generative models, efficient vision and generation, and world models.`,
-    `I received my Ph.D. in Computer Science from <a href="https://rptu.de/en/">RPTU Kaiserslautern-Landau</a>, advised by <a href="https://www.dfki.uni-kl.de/~dengel/indexEng.php">Andreas Dengel</a>, with a thesis on <a href="https://kluedo.ub.rptu.de/frontdoor/index/index/docId/9292">Controllable Deep Image Synthesis</a>. During my Ph.D. I interned at <a href="https://ai.meta.com/research/">Meta AI</a> in Paris and at <a href="https://research.adobe.com/">Adobe Research</a>.`,
-    `Before that, I worked as a big data engineer at <a href="https://www.inovex.de/en/">inovex</a> and completed my B.Sc. and M.Sc. in Electrical Engineering at the <a href="https://www.kit.edu/english/">Karlsruhe Institute of Technology (KIT)</a>. Feel free to <a href="mailto:stani.frolov@gmail.com">reach out</a> if you'd like to chat or collaborate.`,
+    `I am a Senior Researcher at <a href="https://www.dfki.de/en/web/">DFKI</a> in Kaiserslautern, working on generative visual intelligence. My research centers on multimodal generative models, efficient vision and generation, and world models. I received my Ph.D. in Computer Science from <a href="https://rptu.de/en/">RPTU Kaiserslautern-Landau</a>, advised by <a href="https://www.dfki.uni-kl.de/~dengel/indexEng.php">Prof. Andreas Dengel</a>, with a thesis on <a href="https://kluedo.ub.rptu.de/frontdoor/index/index/docId/9292">Controllable Deep Image Synthesis</a>. During my Ph.D. I interned at <a href="https://ai.meta.com/research/">Meta AI</a> in Paris and at <a href="https://research.adobe.com/">Adobe Research</a>. Before that, I worked as a big data engineer at <a href="https://www.inovex.de/en/">inovex</a> and completed my B.Sc. and M.Sc. in Electrical Engineering at the <a href="https://www.kit.edu/english/">Karlsruhe Institute of Technology (KIT)</a>. Feel free to <a href="mailto:stani.frolov@gmail.com">reach out</a> if you'd like to chat or collaborate.`,
   ],
 
   interests: [
@@ -132,6 +130,7 @@ const SITE = {
         { title: "Unifying VXAI: A Systematic Review and Framework for the Evaluation of Explainable AI",
           authors: "D. Dembinsky, A. Lucieri, S. Frolov, H. Najjar, K. Watanabe, A. Dengel",
           venue: "TMLR", year: "2026", url: "https://arxiv.org/abs/2506.15408",
+          extra: [{ label: "project page", url: "https://vxai.dfki.de/" }],
           selected: 2, thumb: "images/vxai.png" },
         { title: "PRISM: Diversifying Dataset Distillation by Decoupling Architectural Priors",
           authors: "B. Moser, S. Sarode, F. Raue, S. Frolov, K. Adamkiewicz, A. Shanbhag, J. Folz, T. Nauen, A. Dengel",
