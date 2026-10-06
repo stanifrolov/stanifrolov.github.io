@@ -91,12 +91,19 @@ function renderNews() {
   var olderEl = document.getElementById("news-older");
   var toggle = document.getElementById("news-toggle");
   if (!older.length) { if (toggle) toggle.style.display = "none"; return; }
-  olderEl.innerHTML = older.map(block).join("");
-  toggle.textContent = "show earlier news ▾";
+  var visibleOlder = 0;
+
+  function updateOlder() {
+    olderEl.innerHTML = older.slice(0, visibleOlder).map(block).join("");
+    olderEl.style.display = visibleOlder ? "block" : "none";
+    toggle.textContent = visibleOlder === older.length ? "hide earlier news ▴" : "show earlier news ▾";
+    toggle.setAttribute("aria-expanded", visibleOlder ? "true" : "false");
+  }
+
+  updateOlder();
   toggle.onclick = function () {
-    var open = olderEl.style.display === "block";
-    olderEl.style.display = open ? "none" : "block";
-    toggle.textContent = open ? "show earlier news ▾" : "hide earlier news ▴";
+    visibleOlder = visibleOlder === older.length ? 0 : visibleOlder + 1;
+    updateOlder();
   };
 }
 

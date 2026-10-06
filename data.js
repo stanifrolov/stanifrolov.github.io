@@ -36,7 +36,7 @@ const SITE = {
 
   // ---------------- News, grouped by year (newest first) ----------------
   // date = short month label shown in the gutter ("" = none).
-  newsExpandYears: 2, // how many recent year-groups shown before "show earlier"
+  newsExpandYears: 1, // show only the current year before "show earlier"
   newsByYear: [
     {
       year: "2026",
