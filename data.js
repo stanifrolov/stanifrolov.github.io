@@ -5,8 +5,7 @@
 //
 // NOTE: news months are sourced from primary references (TMLR OpenReview /
 // JMLR listings; official conference author-notification dates); see the
-// trailing comment on each item. The one exception is the SuRE workshop item,
-// whose month was supplied by the author rather than a primary reference.
+// trailing comments. The author supplied the talk and SuRE workshop months.
 // Papers not online yet are intentionally omitted.
 // ============================================================
 
@@ -41,6 +40,10 @@ const SITE = {
     {
       year: "2026",
       items: [
+        { date: "Dec", html: `Presented <a href="https://www.local-vocal.de/de">ANDI - Trusted Local Agents für Lokalzeitungen</a> at Media Made in RLP in Berlin.` },
+        { date: "Nov", html: `Gave a talk on <a href="https://www.42kaiserslautern.de/event/ki-im-handwerk-was-heute-schon-funktioniert/">KI im Handwerk</a> at the Handwerkskammer der Pfalz in Kaiserslautern.` },
+        { date: "Oct", html: `Presented <a href="https://www.dwih-tokyo.org/en/event/ai5/">Efficient AI - Technical Foundations</a> at the Japanese-French-German AI Symposium in Tokyo.` },
+        { date: "Sep", html: `Joined the <a href="https://www.dcon.de/">AI Fishbowl</a> panel at DCON Servity Days in Kaiserslautern.` },
         { date: "Aug", html: `Helped organizing the <a href="https://sure-wshop.github.io/">1st SuRE Workshop</a> at <b>IJCAI 2026</b>.` }, // month supplied by the author
         { date: "Jun", html: `Talked about synthetic images against bias on the <a href="https://kiupdate.podigee.io/631-23-06-2026">Heise AI-Update podcast</a>.` }, // podcast dated 23 Jun 2026
         { date: "May", html: `<a href="https://arxiv.org/abs/2605.22098">TextTeacher</a> accepted at <b>TMLR</b>.` }, // TMLR papers index: May 2026 (OpenReview Xwb0aEUwKh)
@@ -101,6 +104,21 @@ const SITE = {
     {
       group: "Preprints",
       items: [
+        { title: "MotionEVA: Real-Time Streaming Text-to-Motion Synthesis with Empirical Variational Autoencoders",
+          authors: "R. Takahashi, R. Morita, S. Frolov, B. Moser, K. Watanabe, A. Dengel, J. Zhou, K. Shiohara",
+          venue: "arXiv", year: "2026", url: "https://arxiv.org/abs/2612.07664" },
+        { title: "Where Did the Light Come From? Diagnosing Cast-Shadow Reasoning in VLMs and Borrowing the Missing Shadow Prior from Image Generation Models",
+          authors: "R. Morita, S. Kitada, S. Frolov, B. Moser, K. Watanabe, R. Takahashi, J. Zhou, A. Dengel",
+          venue: "arXiv", year: "2026", url: "https://arxiv.org/abs/2610.30740" },
+        { title: "The Self-Improvement Problem",
+          authors: "B. Moser, S. Frolov, T. Nauen, F. Raue, A. Dengel",
+          venue: "arXiv", year: "2026", url: "https://arxiv.org/abs/2610.21646" },
+        { title: "Walking the Score Manifold: Continuous-time Generative Dynamics on Learned Data Manifolds",
+          authors: "J. Tauberschmidt, B. Moser, S. Frolov, A. Dengel, A. Duncan, S. Vollmer",
+          venue: "arXiv", year: "2026", url: "https://arxiv.org/abs/2609.17901" },
+        { title: "Layers Matter: Why Continual Learning Regularization Should Be Layer-Adaptive",
+          authors: "B. Moser, A. Anwar, T. Nauen, S. Muralidhara, F. Raue, R. Schuster, S. Frolov, A. Dengel",
+          venue: "arXiv", year: "2026", url: "https://arxiv.org/abs/2608.15901" },
         { title: "LUMA: Benchmarking Segmentation via a Lightweight Universal Mask Adapter",
           authors: "T. Nauen, A. Billimoria, F. Raue, S. Frolov, B. Moser, A. Dengel",
           venue: "arXiv", year: "2026", url: "https://arxiv.org/abs/2607.00687" },
@@ -122,6 +140,10 @@ const SITE = {
     {
       group: "2026",
       items: [
+        { title: "PASTA: Prompt-Aware Shared-Latent Training-Free Annealed Diffusion Sampling",
+          authors: "R. Ajiki, R. Morita, S. Frolov, B. Moser, K. Watanabe, R. Takahashi, A. Dengel, J. Zhou",
+          venue: "ICONIP", year: "2026", url: "https://doi.org/10.1007/978-981-92-8134-3_11",
+          extra: [{ label: "arXiv", url: "https://arxiv.org/abs/2610.32390" }] },
         { title: "When Pretty Isn't Useful: Investigating Why Modern Text-to-Image Models Fail as Reliable Training Data Generators",
           authors: "K. Adamkiewicz, B. Moser, S. Frolov, T. Nauen, F. Raue, A. Dengel",
           venue: "CVPR", year: "2026", note: "Highlight", url: "https://arxiv.org/abs/2602.19946",
@@ -140,10 +162,12 @@ const SITE = {
           venue: "TMLR", year: "2026", url: "https://arxiv.org/abs/2605.22098" },
         { title: "OA-CutMix: Correcting the Label Bias of CutMix",
           authors: "T. Nauen, S. Frolov, F. Raue, B. Moser, A. Dengel",
-          venue: "ICANN", year: "2026", url: "https://arxiv.org/abs/2606.04820" },
+          venue: "ICANN", year: "2026", url: "https://doi.org/10.1007/978-3-032-38401-0_32",
+          extra: [{ label: "arXiv", url: "https://arxiv.org/abs/2606.04820" }] },
         { title: "Just Leaf It: Accelerating Diffusion Classifiers with Hierarchical Class Pruning",
           authors: "A. Shanbhag, B. Moser, T. Nauen, S. Frolov, F. Raue, A. Dengel",
-          venue: "ICANN", year: "2026", url: "https://arxiv.org/abs/2411.12073" },
+          venue: "ICANN", year: "2026", url: "https://doi.org/10.1007/978-3-032-38404-1_24",
+          extra: [{ label: "arXiv", url: "https://arxiv.org/abs/2411.12073" }] },
         { title: "LGTM: Training-Free Light-Guided Text-to-Image Diffusion Model via Initial Noise Manipulation",
           authors: "R. Morita, S. Frolov, B. Moser, K. Watanabe, R. Takahashi, A. Dengel",
           venue: "IJCNN", year: "2026", url: "https://arxiv.org/abs/2603.24086" },
@@ -310,6 +334,10 @@ const SITE = {
 
   // ---------------- Talks & Press ----------------
   talks: [
+    { year: "2026", month: "Dec", venue: "Media Made in RLP", place: "Berlin, Germany", title: "ANDI - Trusted Local Agents für Lokalzeitungen", url: "https://www.local-vocal.de/de" },
+    { year: "2026", month: "Nov", venue: "Handwerkskammer der Pfalz", place: "Kaiserslautern, Germany", title: "KI im Handwerk", url: "https://www.42kaiserslautern.de/event/ki-im-handwerk-was-heute-schon-funktioniert/" },
+    { year: "2026", month: "Oct", venue: "Japanese-French-German AI Symposium", place: "Tokyo, Japan", title: "Efficient AI - Technical Foundations", url: "https://www.dwih-tokyo.org/en/event/ai5/" },
+    { year: "2026", month: "Sep", venue: "DCON Servity Days", place: "Kaiserslautern, Germany", title: "Panel Discussion - AI Fishbowl", url: "https://www.dcon.de/" },
     { year: "2026", venue: "Bosch", place: "", title: "Efficient Generative Models &amp; Trends" },   // July 2026
     { year: "2026", venue: "NVIDIA", place: "", title: "Generative Models: New Advances" },          // 17 March 2026
     { year: "2025", venue: "DFKI", place: "Kaiserslautern", title: "Creating Pixels: Image Generation with AI" },
