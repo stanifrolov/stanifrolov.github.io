@@ -196,7 +196,8 @@ function renderTalks(id) {
   document.getElementById(id).innerHTML = dotList(SITE.talks.map(function (t) {
     var title = t.url ? '<a href="' + t.url + '">' + t.title + "</a>" : t.title;
     var where = t.venue + (t.place ? ", " + t.place : "");
-    return title + '<span class="pt-sub">' + where + " (" + t.year + ")</span>";
+    var date = t.month ? t.month + " " + t.year : t.year;
+    return title + '<span class="pt-sub">' + where + " (" + date + ")</span>";
   }));
 }
 function renderPress(id) {
